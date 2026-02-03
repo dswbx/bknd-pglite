@@ -1,0 +1,37 @@
+{
+   "name": "pglite",
+   "module": "index.ts",
+   "type": "module",
+   "private": true,
+   "scripts": {
+      "dev": "npx tsx --watch src/pglite.ts",
+      "start": "npx tsx src/pglite.ts",
+      "sqlite": "npx tsx src/sqlite.ts",
+      "sqlite:wal": "npx tsx src/sqlite_wal.ts",
+      "sqlite:dev": "npx tsx --watch src/sqlite.ts",
+      "build": "esbuild src/pglite.ts --bundle --platform=node --format=esm --outfile=dist.js"
+   },
+   "dependencies": {
+      "@electric-sql/pglite": "^0.3.0",
+      "bknd": "^0.20.0",
+      "kysely": "0.28.8"
+   },
+   "devDependencies": {
+      "@types/bun": "latest",
+      "esbuild": "^0.24.2",
+      "tsup": "^8.5.1",
+      "tsx": "^4.21.0"
+   },
+   "tsup": {
+      "entry": [
+         "src/pglite.ts"
+      ],
+      "format": [
+         "esm"
+      ],
+      "platform": "node",
+      "bundle": true,
+      "splitting": false,
+      "minify": true
+   }
+}
